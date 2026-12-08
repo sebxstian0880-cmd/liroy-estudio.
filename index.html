@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aula Interactiva Dual | Plataforma Privada</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- LOGIN / LOBBY --- */
+    #login-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .brand-header p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .role-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .demo-hints {
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .demo-hints strong {
+      color: #e2e8f0;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* --- CLASSROOM WORKSPACE --- */
+    #classroom-screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .room-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .room-tag {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .status-unlocked {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-locked {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-light);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      opacity: 0.9;
+    }
+
+    .workspace-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .panel-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .user-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 8px;
+      background: var(--surface);
+      border-radius: 8px;
+    }
+
+    .dot-online {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .team-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .team-a { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .team-b { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .team-prof { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .score-card {
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .score-card h4 {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .score-card .pts {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* MAIN STAGE */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .prompt-banner {
+      background: linear-gradient(135deg, #1e3a8a, #1e293b);
+      border: 1px solid #3b82f6;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-text {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .prompt-sub {
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    /* TEACHER CONTROLS */
+    .teacher-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .ctrl-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .ctrl-lock { background: var(--danger); }
+    .ctrl-unlock { background: var(--accent); color: #064e3b; }
+    .ctrl-clear { background: var(--surface-light); }
+    .ctrl-quiz { background: var(--warning); color: #451a03; }
+    .ctrl-board { background: var(--primary); }
+
+    /* WHITEBOARD AREA */
+    #board-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      min-height: 360px;
+      border: 2px solid var(--border);
+    }
+
+    .board-toolbar {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #cbd5e1;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .color-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .color-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
+    }
+
+    .color-btn.active {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px #0f172a;
+    }
+
+    #whiteboard {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 44px 0 0 0;
+      background: rgba(15, 23, 42, 0.12);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 16px;
+      pointer-events: all;
+    }
+
+    .lock-badge {
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--danger);
+    }
+
+    /* QUIZ 2V2 PANEL */
+    #quiz-container {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .quiz-rule {
+      font-size: 12px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.1);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-question {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .opt-btn {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.15);
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE ACCESO PRIVADO POR SALA -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="brand-header">
+        <span class="brand-badge">AULA VIRTUAL PRIVADA • TIEMPO REAL</span>
+        <h1>Portal de Clases Interactivas</h1>
+        <p>Ingresa a tu grupo asignado con tu clave de acceso</p>
+      </div>
+
+      <div class="role-tabs">
+        <button class="role-tab active" id="tab-student" onclick="setRole('student')">Soy Estudiante</button>
+        <button class="role-tab" id="tab-teacher" onclick="setRole('teacher')">Soy Profesor</button>
+      </div>
+
+      <div id="login-error" class="error-msg"></div>
+
+      <div class="form-group">
+        <label for="user-name">Tu Nombre</label>
+        <input type="text" id="user-name" class="form-control" placeholder="Ej: Pedro, María o Prof. Liroy" />
+      </div>
+
+      <div class="form-group">
+        <label for="room-select">Grupo / Carpeta de Clase</label>
+        <select id="room-select" class="form-control">
+          <option value="GRUPO-A">Grupo A — Nivel Inicial A1 (Lun/Mié)</option>
+          <option value="GRUPO-B">Grupo B — Nivel Inicial A1 (Mar/Jue)</option>
+          <option value="GRUPO-C">Grupo C — Clase Muestra 40 Min</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="team-group">
+        <label for="team-select">Equipo asignado (para retos 2 vs 2)</label>
+        <select id="team-select" class="form-control">
+          <option value="A">Equipo A</option>
+          <option value="B">Equipo B</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="room-pass">Contraseña de la Sala</label>
+        <input type="password" id="room-pass" class="form-control" placeholder="Ingresa la clave del grupo" />
+      </div>
+
+      <button class="btn btn-primary" onclick="enterRoom()">Entrar a la Sala Privada</button>
+
+      <div class="demo-hints">
+        <strong>Claves de prueba rápidas:</strong><br />
+        • Grupo A: <code>A101</code> | Grupo B: <code>B202</code> | Grupo C: <code>FREE40</code><br />
+        • Clave de Profesor (cualquier sala): <code>PROF2026</code><br />
+        <em>Tip: Abre este archivo en 2 pestañas (una Profesor, otra Estudiante) para ver la sincronización en vivo.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTORNO INTERACTIVO DE CLASE -->
+  <section id="classroom-screen">
+    <header class="topbar">
+      <div class="room-info">
+        <span class="room-tag" id="display-room">GRUPO-A</span>
+        <strong id="display-user" style="font-size: 14px;">Usuario</strong>
+        <span id="permission-badge" class="status-pill status-unlocked">🔓 Interacción Activa</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-sm" onclick="leaveRoom()">Salir de sala</button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- BARRA LATERAL: CONECTADOS Y MARCADOR -->
+      <aside class="sidebar">
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>Conectados en sala</span>
+            <span id="online-count" style="color:#34d399;">1</span>
+          </div>
+          <ul class="user-list" id="user-list"></ul>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-title"><span>Marcador Equipos (2 vs 2)</span></div>
+          <div class="scoreboard">
+            <div class="score-card">
+              <h4>EQUIPO A</h4>
+              <div class="pts" style="color:#60a5fa;" id="score-a">0</div>
+            </div>
+            <div class="score-card">
+              <h4>EQUIPO B</h4>
+              <div class="pts" style="color:#fbbf24;" id="score-b">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-box" id="teacher-prompt-box" style="display:none;">
+          <div class="panel-title"><span>Consigna en vivo</span></div>
+          <input type="text" id="prompt-input" class="form-control" style="font-size:12px; padding:8px; margin-bottom:8px;"
+            value="Task: Draw a cut line around HE / SHE / IT" />
+          <button class="btn btn-primary" style="padding:8px; font-size:12px;" onclick="updatePrompt()">Enviar a todos</button>
+        </div>
+      </aside>
+
+      <!-- ESCENARIO PRINCIPAL -->
+      <main class="stage">
+        <div class="prompt-banner">
+          <div>
+            <div class="prompt-sub">TEMA EN CURSO: VERB TO BE (HE / SHE / IT — SER O ESTAR)</div>
+            <div class="prompt-text" id="live-prompt">Task: Draw a cut line around HE / SHE / IT</div>
+          </div>
+          <span style="font-size:12px; color:#cbd5e1;" id="mode-indicator">Modo: Pizarra Compartida</span>
+        </div>
+
+        <!-- CONTROLES EXCLUSIVOS DEL PROFESOR -->
+        <div class="teacher-bar" id="teacher-controls" style="display:none;">
+          <button class="ctrl-btn ctrl-lock" id="btn-toggle-lock" onclick="toggleStudentDraw()">
+            🔒 Bloquear dibujo alumnos
+          </button>
+          <button class="ctrl-btn ctrl-clear" onclick="clearBoard(true)">
+            🧹 Borrar toda la pizarra
+          </button>
+          <button class="ctrl-btn ctrl-board" onclick="switchMode('board')">
+            🎨 Vista Pizarra
+          </button>
+          <button class="ctrl-btn ctrl-quiz" onclick="switchMode('quiz')">
+            ⚡ Activar Quiz 2 vs 2 (Verb To Be)
+          </button>
+          <button class="ctrl-btn ctrl-clear" onclick="loadSampleLesson()">
+            📝 Cargar ejemplo Verb To Be
+          </button>
+        </div>
+
+        <!-- PIZARRA DUAL TÁCTIL / MOUSE -->
+        <div id="board-container">
+          <div class="board-toolbar">
+            <div class="color-dots">
+              <span style="font-size:12px; color:#475569; font-weight:700;">Color:</span>
+              <button class="color-btn active" style="background:#0f172a;" onclick="setColor('#0f172a', this)"></button>
+              <button class="color-btn" style="background:#2563eb;" onclick="setColor('#2563eb', this)"></button>
+              <button class="color-btn" style="background:#dc2626;" onclick="setColor('#dc2626', this)"></button>
+              <button class="color-btn" style="background:#16a34a;" onclick="setColor('#16a34a', this)"></button>
+              <button class="color-btn" style="background:#ffffff;" title="Borrador" onclick="setColor('#ffffff', this)"></button>
+            </div>
+            <div style="font-size:12px; color:#475569;">
+              Dibuja con mouse o dedo táctil
+            </div>
+          </div>
+
+          <canvas id="whiteboard"></canvas>
+
+          <div class="lock-overlay" id="lock-overlay">
+            <div class="lock-badge">🔒 Lienzo pausado por el profesor — Observa la pantalla compartida</div>
+          </div>
+        </div>
+
+        <!-- QUIZ INTERACTIVO 2 VS 2 (ALINEADO AL TEMA) -->
+        <div id="quiz-container">
+          <div class="quiz-header">
+            <strong style="font-size:16px;">Reto Rápido por Equipos — Verb To Be (He / She / It)</strong>
+            <span id="quiz-turn-badge" class="team-badge team-a" style="font-size:12px; padding:4px 10px;">Turno: Equipo A</span>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-rule">Regla vista en clase: He / She / It trabajan con "IS"</div>
+            <div class="quiz-question" id="quiz-q-text">1. ___ is a good student. (Refiriéndose a María)</div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+          </div>
+
+          <div id="teacher-quiz-nav" style="display:none; justify-content:flex-end; gap:8px;">
+            <button class="btn-sm" onclick="nextQuestion()">Siguiente pregunta ➔</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <script>
+    // Configuración de claves por sala
+    const ROOM_PASSWORDS = {
+      'GRUPO-A': 'A101',
+      'GRUPO-B': 'B202',
+      'GRUPO-C': 'FREE40'
+    };
+    const TEACHER_MASTER_KEY = 'PROF2026';
+
+    // Preguntas estrictamente del tema enseñado (Verb To Be: He / She / It)
+    const QUESTIONS_BANK = [
+      {
+        q: '1. ___ is happy today. (Hablamos de Pedro)',
+        options: ['He', 'She', 'It'],
+        answer: 'He'
+      },
+      {
+        q: '2. ___ is in the classroom. (Hablamos de María)',
+        options: ['He', 'She', 'It'],
+        answer: 'She'
+      },
+      {
+        q: '3. ___ is a black cat. (Hablamos de un animal)',
+        options: ['He', 'She', 'It'],
+        answer: 'It'
+      },
+      {
+        q: '4. ¿Es correcta la oración: "She is my sister"?',
+        options: ['Sí (Correcta)', 'No (Incorrecta)'],
+        answer: 'Sí (Correcta)'
+      },
+      {
+        q: '5. Completa: He ___ a fast runner.',
+        options: ['am', 'is', 'are'],
+        answer: 'is'
+      },
+      {
+        q: '6. ¿Qué pronombre reemplaza a "The book"?',
+        options: ['He', 'She', 'It'],
+        answer: 'It'
+      }
+    ];
+
+    let state = {
+      role: 'student',
+      name: '',
+      room: 'GRUPO-A',
+      team: 'A',
+      userId: 'u_' + Math.random().toString(36).slice(2, 9),
+      studentsCanDraw: true,
+      mode: 'board',
+      prompt: 'Task: Draw a cut line around HE / SHE / IT',
+      scoreA: 0,
+      scoreB: 0,
+      qIndex: 0,
+      turnTeam: 'A'
+    };
+
+    let channel = null;
+    let peers = {};
+    let heartbeatTimer = null;
+
+    // Canvas setup
+    const canvas = document.getElementById('whiteboard');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let currentColor = '#0f172a';
+    let lastX = 0;
+    let lastY = 0;
+
+    function setRole(role) {
+      state.role = role;
+      document.getElementById('tab-student').classList.toggle('active', role === 'student');
+      document.getElementById('tab-teacher').classList.toggle('active', role === 'teacher');
+      document.getElementById('team-group').style.display = role === 'student' ? 'block' : 'none';
+    }
+
+    function enterRoom() {
+      const nameInput = document.getElementById('user-name').value.trim();
+      const room = document.getElementById('room-select').value;
+      const pass = document.getElementById('room-pass').value.trim();
+      const team = document.getElementById('team-select').value;
+      const errorBox = document.getElementById('login-error');
+
+      if (!nameInput) {
+        errorBox.textContent = 'Por favor escribe tu nombre para entrar.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      if (state.role === 'teacher') {
+        if (pass !== TEACHER_MASTER_KEY) {
+          errorBox.textContent = 'Contraseña de profesor incorrecta (usa PROF2026 en esta demo).';
+          errorBox.style.display = 'block';
+          return;
+        }
+      } else {
+        if (pass !== ROOM_PASSWORDS[room]) {
+          errorBox.textContent = `Clave incorrecta para ${room}.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+      }
+
+      errorBox.style.display = 'none';
+      state.name = nameInput;
+      state.room = room;
+      state.team = state.role === 'teacher' ? 'PROF' : team;
+
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('classroom-screen').style.display = 'flex';
+      document.getElementById('display-room').textContent = state.room;
+      document.getElementById('display-user').textContent =
+        state.role === 'teacher' ? `Prof. ${state.name}` : `${state.name} (Equipo ${state.team})`;
+
+      if (state.role === 'teacher') {
+        document.getElementById('teacher-controls').style.display = 'flex';
+        document.getElementById('teacher-prompt-box').style.display = 'block';
+        document.getElementById('teacher-quiz-nav').style.display = 'flex';
+      }
+
+      initRealtimeChannel();
+      resizeCanvas();
+      renderQuestion();
+      if (state.role === 'teacher') {
+        loadSampleLesson();
+      }
+    }
+
+    function leaveRoom() {
+      if (channel) {
+        broadcast({ type: 'leave', userId: state.userId });
+        channel.close();
+      }
+      clearInterval(heartbeatTimer);
+      location.reload();
+    }
+
+    // --- SINCRONIZACIÓN EN TIEMPO REAL ENTRE PESTAÑAS ---
+    function initRealtimeChannel() {
+      channel = new BroadcastChannel('aula_privada_' + state.room);
+      peers[state.userId] = {
+        name: state.name,
+        role: state.role,
+        team: state.team,
+        lastSeen: Date.now()
+      };
+      renderUsers();
+
+      channel.onmessage = (e) => {
+        const msg = e.data;
+        if (msg.type === 'ping') {
+          peers[msg.user.userId] = { ...msg.user, lastSeen: Date.now() };
+          renderUsers();
+          if (state.role === 'teacher') {
+            broadcast({
+              type: 'sync_state',
+              studentsCanDraw: state.studentsCanDraw,
+              mode: state.mode,
+              prompt: state.prompt,
+              scoreA: state.scoreA,
+              scoreB: state.scoreB,
+              qIndex: state.qIndex,
+              turnTeam: state.turnTeam
+            });
+          }
+        } else if (msg.type === 'leave') {
+          delete peers[msg.userId];
+          renderUsers();
+        } else if (msg.type === 'draw') {
+          drawLine(msg.x0, msg.y0, msg.x1, msg.y1, msg.color, msg.width, false);
+        } else if (msg.type === 'clear') {
+          clearBoard(false);
+        } else if (msg.type === 'sync_state') {
+          state.studentsCanDraw = msg.studentsCanDraw;
+          state.mode = msg.mode;
+          state.prompt = msg.prompt;
+          state.scoreA = msg.scoreA;
+          state.scoreB = msg.scoreB;
+          state.qIndex = msg.qIndex;
+          state.turnTeam = msg.turnTeam;
+          applySyncedUI();
+        } else if (msg.type === 'quiz_answer') {
+          handleRemoteAnswer(msg);
+        }
+      };
+
+      const sendPing = () => {
+        peers[state.userId].lastSeen = Date.now();
+        broadcast({
+          type: 'ping',
+          user: {
+            userId: state.userId,
+            name: state.name,
+            role: state.role,
+            team: state.team
+          }
+        });
+        // Limpiar desconectados (>6s)
+        const now = Date.now();
+        Object.keys(peers).forEach((id) => {
+          if (now - peers[id].lastSeen > 6000) delete peers[id];
+        });
+        renderUsers();
+      };
+
+      sendPing();
+      heartbeatTimer = setInterval(sendPing, 2000);
+    }
+
+    function broadcast(payload) {
+      if (channel) channel.postMessage(payload);
+    }
+
+    function renderUsers() {
+      const list = document.getElementById('user-list');
+      list.innerHTML = '';
+      const entries = Object.values(peers);
+      document.getElementById('online-count').textContent = entries.length;
+
+      entries.forEach((u) => {
+        const li = document.createElement('li');
+        li.className = 'user-item';
+        const badgeClass = u.role === 'teacher' ? 'team-prof' : (u.team === 'A' ? 'team-a' : 'team-b');
+        const badgeText = u.role === 'teacher' ? 'PROFE' : `EQ ${u.team}`;
+        li.innerHTML = `
+          <span><span class="dot-online"></span>${u.name}</span>
+          <span class="team-badge ${badgeClass}">${badgeText}</span>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    // --- CONTROLES DEL PROFESOR ---
+    function toggleStudentDraw() {
+      if (state.role !== 'teacher') return;
+      state.studentsCanDraw = !state.studentsCanDraw;
+      syncAll();
+    }
+
+    function updatePrompt() {
+      if (state.role !== 'teacher') return;
+      const val = document.getElementById('prompt-input').value.trim();
+      if (val) {
+        state.prompt = val;
+        syncAll();
+      }
+    }
+
+    function switchMode(newMode) {
+      if (state.role !== 'teacher') return;
+      state.mode = newMode;
+      syncAll();
+    }
+
+    function syncAll() {
+      applySyncedUI();
+      broadcast({
+        type: 'sync_state',
+        studentsCanDraw: state.studentsCanDraw,
+        mode: state.mode,
+        prompt: state.prompt,
+        scoreA: state.scoreA,
+        scoreB: state.scoreB,
+        qIndex: state.qIndex,
+        turnTeam: state.turnTeam
+      });
+    }
+
+    function applySyncedUI() {
+      document.getElementById('live-prompt').textContent = state.prompt;
+      document.getElementById('score-a').textContent = state.scoreA;
+      document.getElementById('score-b').textContent = state.scoreB;
+
+      const permBadge = document.getElementById('permission-badge');
+      const lockOverlay = document.getElementById('lock-overlay');
+      const toggleBtn = document.getElementById('btn-toggle-lock');
+
+      if (state.studentsCanDraw) {
+        permBadge.textContent = '🔓 Interacción Activa';
+        permBadge.className = 'status-pill status-unlocked';
+        lockOverlay.style.display = 'none';
+        if (toggleBtn) {
+          toggleBtn.textContent = '🔒 Bloquear dibujo alumnos';
+          toggleBtn.className = 'ctrl-btn ctrl-lock';
+        }
+      } else {
+        permBadge.textContent = '🔒 Lienzo Pausado';
+        permBadge.className = 'status-pill status-locked';
+        lockOverlay.style.display = state.role === 'student' ? 'flex' : 'none';
+        if (toggleBtn) {
+          toggleBtn.textContent = '🔓 Permitir dibujo alumnos';
+          toggleBtn.className = 'ctrl-btn ctrl-unlock';
+        }
+      }
+
+      const boardEl = document.getElementById('board-container');
+      const quizEl = document.getElementById('quiz-container');
+      const modeInd = document.getElementById('mode-indicator');
+
+      if (state.mode === 'board') {
+        boardEl.style.display = 'flex';
+        quizEl.style.display = 'none';
+        modeInd.textContent = 'Modo: Pizarra Compartida';
+        resizeCanvas();
+      } else {
+        boardEl.style.display = 'none';
+        quizEl.style.display = 'flex';
+        modeInd.textContent = 'Modo: Quiz 2 vs 2';
+        renderQuestion();
+      }
+    }
+
+    // --- LÓGICA DE PIZARRA TÁCTIL Y MOUSE ---
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const temp = ctx.getImageData(0, 0, canvas.width || 1, canvas.height || 1);
+      canvas.width = rect.width;
+      canvas.height = Math.max(320, rect.height - 44);
+      ctx.putImageData(temp, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function setColor(color, btn) {
+      currentColor = color;
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function getCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) / rect.width,
+        y: (clientY - rect.top) / rect.height
+      };
+    }
+
+    function canDrawNow() {
+      return state.role === 'teacher' || state.studentsCanDraw;
+    }
+
+    function startDraw(e) {
+      if (!canDrawNow()) return;
+      drawing = true;
+      const pos = getCoords(e);
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function moveDraw(e) {
+      if (!drawing || !canDrawNow()) return;
+      e.preventDefault();
+      const pos = getCoords(e);
+      const width = currentColor === '#ffffff' ? 18 : 3.5;
+      drawLine(lastX, lastY, pos.x, pos.y, currentColor, width, true);
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function endDraw() {
+      drawing = false;
+    }
+
+    function drawLine(x0, y0, x1, y1, color, width, emit) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.beginPath();
+      ctx.moveTo(x0 * w, y0 * h);
+      ctx.lineTo(x1 * w, y1 * h);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.closePath();
+
+      if (emit) {
+        broadcast({ type: 'draw', x0, y0, x1, y1, color, width });
+      }
+    }
+
+    function clearBoard(emit) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (emit) broadcast({ type: 'clear' });
+    }
+
+    function loadSampleLesson() {
+      clearBoard(true);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 22px Segoe UI, sans-serif';
+      ctx.fillText('VERB TO BE: HE / SHE / IT (Ser o Estar)', 24, 42);
+
+      ctx.font = '18px Segoe UI, sans-serif';
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillText('• He is happy  (Él está feliz)', 30, 90);
+      ctx.fillStyle = '#047857';
+      ctx.fillText('• She is a teacher  (Ella es profesora)', 30, 130);
+      ctx.fillStyle = '#b45309';
+      ctx.fillText('• It is a cat  (Eso / Es un gato)', 30, 170);
+
+      ctx.strokeStyle = '#94a3b8';
+      ctx.setLineDash([6, 6]);
+      ctx.strokeRect(24, 200, Math.min(460, canvas.width - 48), 90);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#475569';
+      ctx.font = 'italic 15px Segoe UI, sans-serif';
+      ctx.fillText('Zona interactiva: Encierra en un círculo "is" en cada oración.', 36, 250);
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    // --- LÓGICA DEL QUIZ POR EQUIPOS 2 VS 2 ---
+    function renderQuestion() {
+      const qObj = QUESTIONS_BANK[state.qIndex % QUESTIONS_BANK.length];
+      document.getElementById('quiz-q-text').textContent = qObj.q;
+      document.getElementById('quiz-feedback').textContent = '';
+
+      const turnBadge = document.getElementById('quiz-turn-badge');
+      turnBadge.textContent = `Turno: Equipo ${state.turnTeam}`;
+      turnBadge.className = `team-badge ${state.turnTeam === 'A' ? 'team-a' : 'team-b'}`;
+
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = '';
+
+      qObj.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => submitAnswer(opt);
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function submitAnswer(selected) {
+      if (state.role === 'student' && state.team !== state.turnTeam) {
+        document.getElementById('quiz-feedback').textContent =
+          `Es el turno del Equipo ${state.turnTeam}. ¡Prepárate para la siguiente!`;
+        return;
+      }
+
+      const qObj = QUESTIONS_BANK[state.qIndex % QUESTIONS_BANK.length];
+      const isCorrect = selected === qObj.answer;
+
+      if (isCorrect) {
+        if (state.turnTeam === 'A') state.scoreA += 10;
+        else state.scoreB += 10;
+      }
+
+      const payload = {
+        type: 'quiz_answer',
+        by: state.name,
+        team: state.turnTeam,
+        selected,
+        isCorrect,
+        scoreA: state.scoreA,
+        scoreB: state.scoreB
+      };
+
+      handleRemoteAnswer(payload);
+      broadcast(payload);
+    }
+
+    function handleRemoteAnswer(msg) {
+      state.scoreA = msg.scoreA;
+      state.scoreB = msg.scoreB;
+      document.getElementById('score-a').textContent = state.scoreA;
+      document.getElementById('score-b').textContent = state.scoreB;
+
+      const fb = document.getElementById('quiz-feedback');
+      if (msg.isCorrect) {
+        fb.style.color = '#34d399';
+        fb.textContent = `✅ ¡Correcto! ${msg.by} (Equipo ${msg.team}) sumó +10 puntos.`;
+      } else {
+        fb.style.color = '#f87171';
+        fb.textContent = `❌ ${msg.by} eligió "${msg.selected}". Repasemos la regla juntos.`;
+      }
+    }
+
+    function nextQuestion() {
+      if (state.role !== 'teacher') return;
+      state.qIndex++;
+      state.turnTeam = state.turnTeam === 'A' ? 'B' : 'A';
+      syncAll();
+    }
+  </script>
+</body>
+</html>
